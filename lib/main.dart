@@ -34,16 +34,23 @@ Future<void> main() async {
 
   runApp(
     VeyloApp(
-      initialRoute:
-          settings.onboardingDone.value ? Routes.home : Routes.onboarding,
+      initialRoute: settings.onboardingDone.value
+          ? Routes.home
+          : Routes.onboarding,
     ),
   );
 
   ever(share.payload, (value) {
-    if (value == null) return;
-    if (!settings.onboardingDone.value) return;
-    if (Get.context == null) return;
-    if (Get.currentRoute == Routes.home) return;
-    Get.offAllNamed(Routes.home);
+    if (value == null || !settings.onboardingDone.value) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (Get.context == null) return;
+      final text = share.take();
+      if (text == null) return;
+      if (Get.currentRoute == Routes.hold) {
+        Get.offNamed(Routes.hold, arguments: text);
+      } else {
+        Get.toNamed(Routes.hold, arguments: text);
+      }
+    });
   });
 }
