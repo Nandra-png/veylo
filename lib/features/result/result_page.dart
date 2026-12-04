@@ -15,12 +15,36 @@ import '../../data/models/verdict_level.dart';
 import '../../data/models/scan_report.dart';
 import 'result_controller.dart';
 
-class ResultPage extends StatelessWidget {
+class ResultPage extends StatefulWidget {
   const ResultPage({super.key});
 
   @override
+  State<ResultPage> createState() => _ResultPageState();
+}
+
+class _ResultPageState extends State<ResultPage> {
+  late final ResultController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    if (Get.isRegistered<ResultController>()) {
+      Get.delete<ResultController>(force: true);
+    }
+    controller = Get.put(ResultController(Get.arguments as ScanReport));
+  }
+
+  @override
+  void dispose() {
+    if (Get.isRegistered<ResultController>() &&
+        identical(Get.find<ResultController>(), controller)) {
+      Get.delete<ResultController>(force: true);
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ResultController(Get.arguments as ScanReport));
     final report = controller.report;
     final style = VerdictStyle.of(report.level);
     return Scaffold(
@@ -156,7 +180,9 @@ class ResultPage extends StatelessWidget {
               ),
               const VGap(AppSpacing.lg),
               PrimaryButton(
-                label: controller.isLink ? 'Buka di browser' : 'Lihat langkah aman',
+                label: controller.isLink
+                    ? 'Buka di browser'
+                    : 'Lihat langkah aman',
                 icon: controller.isLink
                     ? Icons.open_in_browser_rounded
                     : Icons.arrow_forward_rounded,
@@ -224,7 +250,9 @@ class _ScoreMeter extends StatelessWidget {
             return Expanded(
               child: Container(
                 height: 5,
-                margin: EdgeInsets.only(right: index == 9 ? 0 : AppSpacing.micro),
+                margin: EdgeInsets.only(
+                  right: index == 9 ? 0 : AppSpacing.micro,
+                ),
                 decoration: BoxDecoration(
                   color: active ? color : color.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -252,8 +280,14 @@ class _EvidenceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, tone) = switch (evidence.severity) {
       EvidenceSeverity.note => (Icons.info_outline_rounded, AppColors.charcoal),
-      EvidenceSeverity.watch => (Icons.visibility_outlined, AppColors.warningInk),
-      EvidenceSeverity.risk => (Icons.warning_amber_rounded, AppColors.dangerInk),
+      EvidenceSeverity.watch => (
+        Icons.visibility_outlined,
+        AppColors.warningInk,
+      ),
+      EvidenceSeverity.risk => (
+        Icons.warning_amber_rounded,
+        AppColors.dangerInk,
+      ),
     };
 
     return Container(
@@ -280,7 +314,10 @@ class _EvidenceRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(evidence.title, style: AppTypography.h4.copyWith(fontSize: 14)),
+                Text(
+                  evidence.title,
+                  style: AppTypography.h4.copyWith(fontSize: 14),
+                ),
                 const VGap(AppSpacing.micro),
                 Text(
                   evidence.detail,

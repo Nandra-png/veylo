@@ -21,38 +21,6 @@ class HomeController extends GetxController {
   final canCheck = false.obs;
   final fromShare = false.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    ever(share.payload, (value) {
-      if (value != null) _applyShared();
-    });
-  }
-
-  void _applyShared() {
-    final text = share.take();
-    if (text == null) return;
-    input.text = text;
-    input.selection = TextSelection.collapsed(offset: text.length);
-    onChanged(text);
-    fromShare.value = true;
-    if (!settings.linkProtection.value) {
-      Get.snackbar(
-        'Perlindungan link mati',
-        'Nyalakan cek tautan di Pengaturan untuk memeriksa otomatis.',
-      );
-      return;
-    }
-    if (!settings.consentGiven.value) {
-      Get.snackbar(
-        'Tautan diterima',
-        'Aktifkan persetujuan pemeriksaan lokal dulu di Pengaturan.',
-      );
-      return;
-    }
-    Get.toNamed(Routes.hold, arguments: text);
-  }
-
   void onChanged(String value) {
     draft.value = value;
     canCheck.value = value.trim().length > 3;
