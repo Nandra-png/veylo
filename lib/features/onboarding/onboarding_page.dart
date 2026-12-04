@@ -26,7 +26,7 @@ class OnboardingPage extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: controller.finish,
+                  onPressed: controller.skip,
                   child: Text(
                     'Lewati',
                     style: AppTypography.bodyStrong.copyWith(

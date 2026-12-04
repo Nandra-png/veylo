@@ -42,6 +42,13 @@ class OnboardingController extends GetxController {
     Get.offAllNamed(Routes.home);
   }
 
+  Future<void> skip() async {
+    await settings.setLinkProtection(false);
+    await settings.setClipboardWatch(false);
+    await settings.completeOnboarding();
+    Get.offAllNamed(Routes.home);
+  }
+
   @override
   void onClose() {
     pageController.dispose();
