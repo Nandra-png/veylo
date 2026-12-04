@@ -41,6 +41,7 @@ Future<void> main() async {
 
   ever(share.payload, (value) {
     if (value == null) return;
+    if (!settings.onboardingDone.value) return;
     if (Get.context == null) return;
     if (Get.currentRoute == Routes.home) return;
     Get.offAllNamed(Routes.home);

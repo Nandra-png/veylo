@@ -9,12 +9,14 @@ class SettingsService extends GetxService {
 
   final onboardingDone = false.obs;
   final clipboardWatch = true.obs;
-  final consentGiven = true.obs;
+  final linkProtection = true.obs;
+  final consentGiven = false.obs;
 
   Future<SettingsService> init() async {
     onboardingDone.value = _storage.readBool('onboarding_done');
     clipboardWatch.value = _storage.readBool('clipboard_watch', fallback: true);
-    consentGiven.value = _storage.readBool('consent_given', fallback: true);
+    linkProtection.value = _storage.readBool('link_protection', fallback: true);
+    consentGiven.value = _storage.readBool('consent_given', fallback: false);
     return this;
   }
 
@@ -26,6 +28,11 @@ class SettingsService extends GetxService {
   Future<void> setClipboardWatch(bool value) async {
     clipboardWatch.value = value;
     await _storage.writeBool('clipboard_watch', value);
+  }
+
+  Future<void> setLinkProtection(bool value) async {
+    linkProtection.value = value;
+    await _storage.writeBool('link_protection', value);
   }
 
   Future<void> setConsent(bool value) async {

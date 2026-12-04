@@ -145,6 +145,7 @@ State and dependency injection run on **GetX**. Design values live in `lib/core/
 - **Local first.** URL and message heuristics run without shipping inspected text to a server.
 - **Explainable by default.** Each non-trivial score is backed by evidence with a title and a human-readable detail.
 - **Android-native sharing.** Veylo receives `ACTION_SEND` through a Kotlin `MethodChannel` instead of pretending to intercept every tap in every app.
+- **Link checkpoint.** Veylo can be selected as an Android link handler, checks the incoming URL locally, then offers an explicit browser handoff. Android still controls default-handler selection.
 - **Foreground Shield.** Clipboard checking stays user-controlled because ordinary Android apps cannot silently read clipboard content in the background.
 - **Tokenized UI.** Colours, spacing, radii, typography, motion, and elevation live in dedicated design files, not inline.
 
@@ -177,7 +178,7 @@ flutter build apk --debug
 
 ## Scope and limitations
 
-Veylo reads link and message patterns only. It does not fetch or sandbox remote pages, prove who sent a message, guarantee a verdict, or stop every other Android app from opening a link. Share Sheet intake is user-triggered. Clipboard monitoring is foreground and user-controlled. Veylo is a safety companion, not a universal system blocker.
+Veylo reads link and message patterns only. It does not fetch or sandbox remote pages, prove who sent a message, guarantee a verdict, or stop every other Android app from opening a link. Android link interception requires the user to choose Veylo as the link handler; it is not a universal background blocker. Share Sheet intake is user-triggered. Clipboard monitoring is foreground and user-controlled. Veylo is a safety companion, not a universal system blocker.
 
 ## License
 

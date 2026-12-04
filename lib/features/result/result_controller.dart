@@ -6,12 +6,14 @@ import '../../core/utils/relative_time.dart';
 import '../../data/content/guide_lookup.dart';
 import '../../data/models/scan_report.dart';
 import '../../data/services/history_service.dart';
+import '../../data/services/share_intake_service.dart';
 
 class ResultController extends GetxController {
   ResultController(this.report);
 
   final ScanReport report;
   final history = Get.find<HistoryService>();
+  final intake = Get.find<ShareIntakeService>();
 
   String get targetLabel => report.kind == ScanKind.link
       ? hostOf(report.target)
@@ -29,9 +31,19 @@ class ResultController extends GetxController {
     return 'link';
   }
 
+  bool get isLink => report.kind == ScanKind.link;
+
   Future<void> copyTarget() async {
     await Clipboard.setData(ClipboardData(text: report.target));
     Get.snackbar('Disalin', 'Tautan disalin tanpa dibuka.');
+  }
+
+  Future<void> openTarget() async {
+    if (!isLink) return;
+    final ok = await intake.openInBrowser(report.target);
+    if (!ok) {
+      Get.snackbar('Gagal membuka', 'Tidak ada browser yang bisa menerima tautan ini.');
+    }
   }
 
   void openGuide() {

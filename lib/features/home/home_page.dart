@@ -3,15 +3,11 @@ import 'package:get/get.dart';
 
 import '../../core/design/design.dart';
 import '../../core/utils/relative_time.dart';
-import '../../core/widgets/app_scaffold.dart';
 import '../../core/widgets/app_text_field.dart';
-import '../../core/widgets/consent_row.dart';
 import '../../core/widgets/gap.dart';
-import '../../core/widgets/info_note.dart';
 import '../../core/widgets/mascot_view.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/primary_button.dart';
-import '../../core/widgets/section_header.dart';
 import '../../core/widgets/surface_card.dart';
 import '../../core/widgets/veylo_header.dart';
 import '../../core/widgets/verdict_badge.dart';
@@ -24,205 +20,227 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(HomeController());
-    return AppScaffold(
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const VGap(AppSpacing.sm),
-            VeyloHeader(onSettings: controller.openSettings),
-            const VGap(AppSpacing.xl),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Periksa dulu,\nbaru klik.', style: AppTypography.h1),
-                      const VGap(AppSpacing.sm),
-                      Text(
-                        'Tempel tautan yang bikin kamu ragu. Aku baca polanya sebelum kamu membuka.',
-                        style: AppTypography.body,
-                      ),
-                    ],
-                  ),
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.screen,
+        AppSpacing.sm,
+        AppSpacing.screen,
+        AppSpacing.lg,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          VeyloHeader(onSettings: controller.openSettings),
+          const VGap(AppSpacing.comfortable),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Text(
+                  'Periksa dulu,\nbaru klik.',
+                  style: AppTypography.h1,
                 ),
-                const HGap(AppSpacing.sm),
-                const MascotView(mood: MascotMood.wave, size: 104, animate: true),
-              ],
-            ),
-            const VGap(AppSpacing.xl),
-            SurfaceCard(
-              shadow: true,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'LINK CHECK',
-                    style: AppTypography.caption.copyWith(
-                      color: AppColors.orangeNormalHover,
-                    ),
-                  ),
-                  const VGap(AppSpacing.xs),
-                  Text('Ada tautan mencurigakan?', style: AppTypography.h3),
-                  const VGap(AppSpacing.md),
-                  Obx(
-                    () => AppTextField(
-                      controller: controller.input,
-                      hint: 'contoh.com/verifikasi-akun',
-                      keyboardType: TextInputType.url,
-                      onChanged: controller.onChanged,
-                      suffix: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: AppSpacing.xs,
-                          horizontal: AppSpacing.xs,
-                        ),
-                        child: Pressable(
-                          onTap: controller.paste,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.sm,
-                              vertical: AppSpacing.xs,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.orangeLight,
-                              borderRadius: BorderRadius.circular(AppRadius.sm),
-                              border: Border.all(
-                                color: AppColors.orangeLightActive,
-                              ),
-                            ),
-                            child: Text(
-                              'Tempel',
-                              style: AppTypography.button.copyWith(
-                                fontSize: 13,
-                                color: AppColors.orangeNormalHover,
-                              ),
-                            ),
-                          ),
+              ),
+              const MascotView(mood: MascotMood.wave, size: 88, animate: true),
+            ],
+          ),
+          const VGap(AppSpacing.comfortable),
+          SurfaceCard(
+            shadow: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppTextField(
+                  controller: controller.input,
+                  hint: 'Tempel tautan',
+                  keyboardType: TextInputType.url,
+                  onChanged: controller.onChanged,
+                  suffix: Pressable(
+                    onTap: controller.paste,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
+                        vertical: AppSpacing.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.orangeLight,
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
+                      ),
+                      child: Text(
+                        'Tempel',
+                        style: AppTypography.caption.copyWith(
+                          color: AppColors.orangeNormalHover,
                         ),
                       ),
                     ),
                   ),
-                  const VGap(AppSpacing.md),
-                  Obx(
-                    () => ConsentRow(
-                      value: controller.settings.consentGiven.value,
-                      onChanged: controller.settings.setConsent,
-                      text:
-                          'Aku setuju tautan dibaca di perangkat ini. Tidak ada isi pesan yang dikirim ke server.',
-                    ),
-                  ),
-                  const VGap(AppSpacing.md),
-                  Obx(
-                    () => PrimaryButton(
-                      label: 'Periksa tautan',
-                      icon: Icons.travel_explore_rounded,
-                      onPressed: controller.canCheck.value ? controller.submit : null,
-                    ),
-                  ),
-                  const VGap(AppSpacing.sm),
-                  const InfoNote(
-                    text:
-                        'Veylo membaca bentuk tautan dan teks, belum membuka isi halaman.',
-                  ),
-                ],
-              ),
-            ),
-            const VGap(AppSpacing.md),
-            Obx(
-              () => _ShieldStrip(
-                active: controller.shield.watching.value,
-                count: controller.shield.intercepted.length,
-                onTap: controller.openShield,
-              ),
-            ),
-            const VGap(AppSpacing.xl),
-            Row(
-              children: [
-                Expanded(
-                  child: _QuickCard(
-                    icon: Icons.center_focus_strong_rounded,
-                    title: 'Lens',
-                    subtitle: 'Pesan & tangkapan layar',
-                    surface: AppColors.orangeLight,
-                    onTap: controller.openLens,
-                  ),
                 ),
-                const HGap(AppSpacing.sm),
-                Expanded(
-                  child: _QuickCard(
-                    icon: Icons.health_and_safety_rounded,
-                    title: 'Bantuan',
-                    subtitle: 'Sudah terjadi sesuatu?',
-                    surface: AppColors.dangerSurface,
-                    onTap: controller.openResponse,
+                const VGap(AppSpacing.md),
+                Obx(
+                  () => PrimaryButton(
+                    label: 'Periksa',
+                    onPressed: controller.canCheck.value
+                        ? controller.submit
+                        : null,
                   ),
                 ),
               ],
             ),
-            const VGap(AppSpacing.xl),
-            SectionHeader(
-              title: 'Terakhir diperiksa',
-              trailing: Obx(
-                () => controller.history.reports.isEmpty
-                    ? const SizedBox.shrink()
-                    : Pressable(
-                        onTap: controller.openHistory,
-                        child: Text(
-                          'Lihat semua',
-                          style: AppTypography.bodyStrong.copyWith(
-                            fontSize: 13,
-                            color: AppColors.orangeNormalHover,
-                          ),
+          ),
+          const VGap(AppSpacing.md),
+          Obx(
+            () => _ProtectionLine(
+              active: controller.settings.linkProtection.value,
+              onTap: controller.openSettings,
+              onChanged: controller.setLinkProtection,
+            ),
+          ),
+          const VGap(AppSpacing.sm),
+          Obx(
+            () => _ConsentLine(
+              value: controller.settings.consentGiven.value,
+              onChanged: controller.settings.setConsent,
+            ),
+          ),
+          const VGap(AppSpacing.lg),
+          Obx(
+            () => _ShieldLine(
+              active: controller.shield.watching.value,
+              count: controller.shield.intercepted.length,
+              onTap: controller.openShield,
+            ),
+          ),
+          const VGap(AppSpacing.comfortable),
+          Obx(() {
+            final reports = controller.history.recent;
+            if (reports.isEmpty) {
+              return Text('Belum ada riwayat.', style: AppTypography.meta);
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text('Terakhir', style: AppTypography.h4),
+                    const Spacer(),
+                    Pressable(
+                      onTap: controller.openHistory,
+                      child: Text(
+                        'Semua',
+                        style: AppTypography.meta.copyWith(
+                          color: AppColors.orangeNormalHover,
                         ),
                       ),
-              ),
-            ),
-            const VGap(AppSpacing.sm),
-            Obx(() {
-              final reports = controller.history.recent;
-              if (reports.isEmpty) {
-                return const SurfaceCard(
-                  color: AppColors.oatmeal,
-                  borderColor: AppColors.oatmeal,
-                  child: InfoNote(
-                    icon: Icons.history_rounded,
-                    text:
-                        'Belum ada riwayat. Tautan yang kamu periksa akan muncul di sini.',
-                  ),
-                );
-              }
-              return Column(
-                children: [
-                  for (final report in reports)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: _RecentRow(
-                        report: report,
-                        onTap: () => controller.openReport(report),
-                      ),
                     ),
-                ],
-              );
-            }),
-            const VGap(AppSpacing.lg),
-            Center(
-              child: Text(
-                'Dibuat untuk dipakai sebelum panik.',
-                style: AppTypography.meta.copyWith(color: AppColors.earth),
-              ),
-            ),
-          ],
-        ),
+                  ],
+                ),
+                const VGap(AppSpacing.sm),
+                for (final report in reports)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                    child: _RecentRow(
+                      report: report,
+                      onTap: () => controller.openReport(report),
+                    ),
+                  ),
+              ],
+            );
+          }),
+        ],
       ),
     );
   }
 }
 
-class _ShieldStrip extends StatelessWidget {
-  const _ShieldStrip({
+class _ProtectionLine extends StatelessWidget {
+  const _ProtectionLine({
+    required this.active,
+    required this.onTap,
+    required this.onChanged,
+  });
+
+  final bool active;
+  final VoidCallback onTap;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.xs),
+      decoration: BoxDecoration(
+        color: AppColors.white.withValues(alpha: 0.7),
+        borderRadius: AppRadius.pillAll,
+        border: Border.all(color: AppColors.clay),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            active ? Icons.link_rounded : Icons.link_off_rounded,
+            size: 18,
+            color: active ? AppColors.safeInk : AppColors.earth,
+          ),
+          const HGap(AppSpacing.sm),
+          Expanded(
+            child: Pressable(
+              onTap: onTap,
+              scale: 0.99,
+              child: Text(
+                'Cek tautan',
+                style: AppTypography.bodyStrong.copyWith(fontSize: 14),
+              ),
+            ),
+          ),
+          Switch.adaptive(
+            value: active,
+            onChanged: onChanged,
+            activeColor: AppColors.orangeNormal,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ConsentLine extends StatelessWidget {
+  const _ConsentLine({required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => onChanged(!value),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: Checkbox(
+              value: value,
+              onChanged: (next) => onChanged(next ?? false),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              visualDensity: VisualDensity.compact,
+              side: const BorderSide(color: AppColors.earth, width: 1.5),
+            ),
+          ),
+          const HGap(AppSpacing.sm),
+          Expanded(
+            child: Text(
+              'Dibaca di perangkat ini saja.',
+              style: AppTypography.meta,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ShieldLine extends StatelessWidget {
+  const _ShieldLine({
     required this.active,
     required this.count,
     required this.onTap,
@@ -238,97 +256,37 @@ class _ShieldStrip extends StatelessWidget {
       onTap: onTap,
       scale: 0.99,
       child: Container(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: AppRadius.mdAll,
+          color: AppColors.white.withValues(alpha: 0.7),
+          borderRadius: AppRadius.pillAll,
           border: Border.all(color: AppColors.clay),
         ),
         child: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: active ? AppColors.safeSurface : AppColors.oatmeal,
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-              ),
-              child: Icon(
-                active ? Icons.shield_rounded : Icons.shield_outlined,
-                size: 20,
-                color: active ? AppColors.safeInk : AppColors.earth,
-              ),
+            Icon(
+              active ? Icons.shield_rounded : Icons.shield_outlined,
+              size: 18,
+              color: active ? AppColors.safeInk : AppColors.earth,
             ),
             const HGap(AppSpacing.sm),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    active ? 'Shield memantau clipboard' : 'Shield sedang diam',
-                    style: AppTypography.h4.copyWith(fontSize: 14),
-                  ),
-                  const VGap(AppSpacing.micro),
-                  Text(
-                    count == 0
-                        ? 'Tautan yang kamu salin akan diperiksa otomatis.'
-                        : '$count tautan tertangkap sejauh ini.',
-                    style: AppTypography.meta.copyWith(color: AppColors.charcoal),
-                  ),
-                ],
+              child: Text(
+                active ? 'Shield aktif' : 'Shield diam',
+                style: AppTypography.bodyStrong.copyWith(fontSize: 14),
               ),
             ),
-            const Icon(
-              Icons.arrow_forward_ios_rounded,
-              size: 14,
-              color: AppColors.earth,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _QuickCard extends StatelessWidget {
-  const _QuickCard({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.surface,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final Color surface;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Pressable(
-      onTap: onTap,
-      scale: 0.98,
-      child: Container(
-        height: 132,
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          color: surface,
-          borderRadius: AppRadius.mdAll,
-          border: Border.all(color: AppColors.clay.withValues(alpha: 0.6)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, size: 22, color: AppColors.ink),
-            const Spacer(),
-            Text(title, style: AppTypography.h4),
-            const VGap(AppSpacing.micro),
-            Text(
-              subtitle,
-              style: AppTypography.meta.copyWith(color: AppColors.charcoal),
-            ),
+            if (count > 0)
+              Text('$count', style: AppTypography.meta)
+            else
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 12,
+                color: AppColors.earth,
+              ),
           ],
         ),
       ),
@@ -347,13 +305,8 @@ class _RecentRow extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       scale: 0.99,
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: AppRadius.mdAll,
-          border: Border.all(color: AppColors.clay),
-        ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: Row(
           children: [
             Expanded(
@@ -369,10 +322,7 @@ class _RecentRow extends StatelessWidget {
                     style: AppTypography.bodyStrong.copyWith(fontSize: 14),
                   ),
                   const VGap(AppSpacing.micro),
-                  Text(
-                    '${report.kind.label} - ${relativeTime(report.createdAt)}',
-                    style: AppTypography.meta,
-                  ),
+                  Text(relativeTime(report.createdAt), style: AppTypography.meta),
                 ],
               ),
             ),

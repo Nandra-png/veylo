@@ -156,11 +156,22 @@ class ResultPage extends StatelessWidget {
               ),
               const VGap(AppSpacing.lg),
               PrimaryButton(
-                label: 'Lihat langkah aman',
-                icon: Icons.arrow_forward_rounded,
-                onPressed: controller.openGuide,
+                label: controller.isLink ? 'Buka di browser' : 'Lihat langkah aman',
+                icon: controller.isLink
+                    ? Icons.open_in_browser_rounded
+                    : Icons.arrow_forward_rounded,
+                onPressed: controller.isLink
+                    ? controller.openTarget
+                    : controller.openGuide,
               ),
               const VGap(AppSpacing.sm),
+              if (controller.isLink)
+                SecondaryButton(
+                  label: 'Lihat langkah aman',
+                  icon: Icons.health_and_safety_outlined,
+                  onPressed: controller.openGuide,
+                ),
+              if (controller.isLink) const VGap(AppSpacing.sm),
               SecondaryButton(
                 label: 'Salin tautan',
                 icon: Icons.copy_rounded,
