@@ -6,16 +6,45 @@ import '../../app/routes.dart';
 import '../../data/models/scan_report.dart';
 import '../../data/services/history_service.dart';
 import '../../data/services/settings_service.dart';
+import '../../data/services/share_intake_service.dart';
 import '../../data/services/shield_service.dart';
 
 class HomeController extends GetxController {
   final history = Get.find<HistoryService>();
   final settings = Get.find<SettingsService>();
   final shield = Get.find<ShieldService>();
+  final share = Get.find<ShareIntakeService>();
 
   final input = TextEditingController();
   final draft = ''.obs;
   final canCheck = false.obs;
+  final fromShare = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    ever(share.payload, (value) {
+      if (value != null) _applyShared();
+    });
+  }
+
+  void _applyShared() {
+    final text = share.take();
+    if (text == null) return;
+    input.text = text;
+    input.selection = TextSelection.collapsed(offset: text.length);
+    onChanged(text);
+    fromShare.value = true;
+    if (!settings.consentGiven.value) {
+      Get.snackbar(
+        'Tautan diterima',
+        'Centang persetujuan dulu, lalu periksa tautan ini.',
+      );
+      return;
+    }
+    Get.snackbar('Tautan diterima', 'Veylo memeriksa tautan yang kamu bagikan.');
+    Get.toNamed(Routes.hold, arguments: text);
+  }
 
   void onChanged(String value) {
     draft.value = value;
