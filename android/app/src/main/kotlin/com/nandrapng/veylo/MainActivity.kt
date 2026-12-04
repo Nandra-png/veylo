@@ -104,18 +104,43 @@ class MainActivity : FlutterActivity() {
             val view = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                 .addCategory(Intent.CATEGORY_BROWSABLE)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            val candidates = packageManager
+            val browserCandidates = listOf(
+                "com.android.chrome",
+                "com.chrome.beta",
+                "com.chrome.dev",
+                "com.brave.browser",
+                "org.mozilla.firefox",
+                "org.mozilla.firefox_beta",
+                "com.microsoft.emmx",
+                "com.opera.browser",
+                "com.opera.mini.native",
+                "com.sec.android.app.sbrowser",
+                "com.vivaldi.browser",
+                "com.duckduckgo.mobile.android",
+                "com.ecosia.android",
+                "com.qwant.liberty",
+                "com.android.browser",
+                "com.mi.globalbrowser",
+                "com.heytap.browser",
+                "com.UCMobile.intl",
+            )
+            val target = browserCandidates.firstOrNull { candidate ->
+                try {
+                    packageManager.getPackageInfo(candidate, 0)
+                    packageManager.resolveActivity(
+                        Intent(view).setPackage(candidate),
+                        0,
+                    ) != null
+                } catch (_: Exception) {
+                    false
+                }
+            } ?: packageManager
                 .queryIntentActivities(view, 0)
                 .mapNotNull { it.activityInfo?.packageName }
-                .filter { it != packageName }
-                .distinct()
-            val target = BROWSERS.firstOrNull { candidates.contains(it) } ?: candidates.firstOrNull()
-            if (target != null) {
-                view.setPackage(target)
-                startActivity(view)
-            } else {
-                startActivity(Intent.createChooser(view, null))
-            }
+                .firstOrNull { it != packageName }
+            if (target == null) return false
+            view.setPackage(target)
+            startActivity(view)
             true
         } catch (_: Exception) {
             false
