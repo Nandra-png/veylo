@@ -59,6 +59,7 @@ flutter:
 
   assets:
     - assets/mascot/
+    - assets/team/
 
   fonts:
     - family: Gabarito
