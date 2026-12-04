@@ -19,33 +19,32 @@ class NavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<ShellController>();
-    return MediaQuery.removeViewInsets(
-      context: context,
-      removeBottom: true,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.screen,
-            AppSpacing.xs,
-            AppSpacing.screen,
-            AppSpacing.sm,
-          ),
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: Obx(() {
-                final active = controller.index.value;
-                return Container(
-                  height: height,
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(
+        AppSpacing.screen,
+        AppSpacing.xs,
+        AppSpacing.screen,
+        AppSpacing.sm,
+      ),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: SizedBox(
+            height: height,
+            child: Obx(() {
+              final active = controller.index.value;
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.white.withValues(alpha: 0.97),
+                  borderRadius: AppRadius.pillAll,
+                  border: Border.all(color: AppColors.clay),
+                  boxShadow: AppElevation.floating,
+                ),
+                child: Padding(
                   padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.97),
-                    borderRadius: AppRadius.pillAll,
-                    border: Border.all(color: AppColors.clay),
-                    boxShadow: AppElevation.floating,
-                  ),
                   child: Row(
                     children: [
                       for (var i = 0; i < _items.length; i++)
@@ -57,9 +56,9 @@ class NavBar extends StatelessWidget {
                         ),
                     ],
                   ),
-                );
-              }),
-            ),
+                ),
+              );
+            }),
           ),
         ),
       ),
