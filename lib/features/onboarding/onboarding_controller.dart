@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 
 import '../../app/routes.dart';
 import '../../data/services/settings_service.dart';
+import '../../data/services/share_intake_service.dart';
+import 'handler_permission_sheet.dart';
 
 class OnboardingController extends GetxController {
   final settings = Get.find<SettingsService>();
@@ -38,6 +40,11 @@ class OnboardingController extends GetxController {
 
   Future<void> finish() async {
     if (!canStart) return;
+    if (settings.linkProtection.value) {
+      final intake = Get.find<ShareIntakeService>();
+      final handled = await intake.isLinkHandler();
+      if (!handled) await askHandlerRole();
+    }
     await settings.completeOnboarding();
     Get.offAllNamed(Routes.home);
   }
