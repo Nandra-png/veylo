@@ -98,9 +98,11 @@ Response Center turns the scary part into a checklist: OTP exposure, money alrea
 | Local storage | shared_preferences 2.5.3 | Consent, settings, history, Shield state |
 | OCR | google_mlkit_text_recognition 1.0.3 | On-device text extraction from Lens |
 | Image input | image_picker 1.2.4 | Pick screenshots from the Android gallery |
-| Android bridge | Kotlin + MethodChannel | Receive Android Share Sheet payloads |
+| Android bridge | Kotlin + MethodChannel | Receive Share Sheet text, incoming links, browser handoff, and default-handler status |
+| Link handoff | url_launcher 6.3.3 + Android intents | Open an inspected link only after the user chooses the browser action |
+| Navigation | Flutter AnimatedSwitcher + custom tokenized bottom bar | Stable shell navigation with a fixed bottom bar; no third-party bottom-navigation package |
 | Design system | Custom Dart tokens | Colors, spacing, radii, type, motion, elevation |
-| Tests | flutter_test | Analyzer signals and reusable widgets |
+| Tests | flutter_test | Analyzer signals, intake channel, and reusable widgets |
 | Build | Gradle through Flutter | Debug APK packaging |
 | Minimum Android | API 24 | Supported device floor |
 
@@ -169,7 +171,7 @@ flutter build apk --debug
 ## Verification
 
 - `flutter analyze` — no issues found
-- `flutter test` — 10 tests passed
+- `flutter test` — 15 tests passed
 - `flutter build apk --debug` — produced `build/app/outputs/flutter-apk/app-debug.apk`
 
 ## Branch model

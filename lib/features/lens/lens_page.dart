@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import '../../core/design/design.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/gap.dart';
-import '../../core/widgets/mascot_view.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/primary_button.dart';
 import '../../core/widgets/surface_card.dart';
@@ -33,10 +32,10 @@ class LensPage extends StatelessWidget {
           const VeyloHeader(),
           const VGap(AppSpacing.comfortable),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(child: Text('Lens', style: AppTypography.h1)),
-              const MascotView(mood: MascotMood.main, size: 72),
+              Icon(Icons.text_fields_rounded, size: 28, color: AppColors.earth),
             ],
           ),
           const VGap(AppSpacing.xs),
@@ -50,7 +49,20 @@ class LensPage extends StatelessWidget {
               child: Column(
                 children: [
                   if (controller.imagePath.value == null)
-                    const MascotView(mood: MascotMood.main, size: 96)
+                    Container(
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: AppColors.orangeLight,
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        border: Border.all(color: AppColors.orangeLightActive),
+                      ),
+                      child: const Icon(
+                        Icons.add_photo_alternate_outlined,
+                        size: 26,
+                        color: AppColors.orangeNormalHover,
+                      ),
+                    )
                   else
                     ClipRRect(
                       borderRadius: AppRadius.mdAll,

@@ -33,38 +33,39 @@ class _ShellPageState extends State<ShellPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.cream,
+      resizeToAvoidBottomInset: false,
       body: Stack(
+        fit: StackFit.expand,
         children: [
           const Positioned.fill(child: CustomPaint(painter: _TexturePainter())),
           SafeArea(
             bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.only(
-                bottom: AppSpacing.navHeight + AppSpacing.sm,
-              ),
-              child: Obx(() {
-                final index = controller.index.value;
-                return AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 180),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeIn,
-                  transitionBuilder: (child, animation) =>
-                      FadeTransition(opacity: animation, child: child),
-                  child: KeyedSubtree(
-                    key: ValueKey(index),
-                    child: switch (index) {
-                      1 => const LensPage(),
-                      2 => const ResponsePage(),
-                      _ => const HomePage(),
-                    },
-                  ),
-                );
-              }),
-            ),
+            child: Obx(() {
+              final index = controller.index.value;
+              return AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeIn,
+                transitionBuilder: (child, animation) =>
+                    FadeTransition(opacity: animation, child: child),
+                layoutBuilder: (current, previous) => Stack(
+                  fit: StackFit.expand,
+                  children: [...previous, ?current],
+                ),
+                child: KeyedSubtree(
+                  key: ValueKey(index),
+                  child: switch (index) {
+                    1 => const LensPage(),
+                    2 => const ResponsePage(),
+                    _ => const HomePage(),
+                  },
+                ),
+              );
+            }),
           ),
-          const Positioned(left: 0, right: 0, bottom: 0, child: NavBar()),
         ],
       ),
+      bottomNavigationBar: const NavBar(),
     );
   }
 }
