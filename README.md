@@ -39,24 +39,23 @@ Three people, one direction: make the safe choice feel obvious.
   <table>
     <tr>
       <td align="center" width="33%">
-        <img src="assets/team/ariq.png" alt="Ariq Ammar, Product Lead" width="185" /><br />
-        <b>Ariq Ammar</b><br />
+        <img src="assets/team/fahri-mauludy.jpeg" alt="Fahri Mauludy, Product Lead" width="185" /><br />
+        <b>Fahri Mauludy</b><br />
         Product Lead
       </td>
       <td align="center" width="33%">
-        <img src="assets/team/fauzan.png" alt="Fauzan Alif, Developer" width="185" /><br />
-        <b>Fauzan Alif</b><br />
-        Developer
+        <img src="assets/team/ariiq-ammar.jpeg" alt="Ariiq Ammar, Designer" width="185" /><br />
+        <b>Ariiq Ammar</b><br />
+        Designer
       </td>
       <td align="center" width="33%">
-        <img src="assets/team/rizky.png" alt="Rizky Ramadhan, Designer" width="185" /><br />
-        <b>Rizky Ramadhan</b><br />
-        Designer
+        <img src="assets/team/arka-narendra.jpeg" alt="Arka Narendra, Developer" width="185" /><br />
+        <b>Arka Narendra</b><br />
+        Developer
       </td>
     </tr>
   </table>
 </div>
-
 ## What it actually does
 
 ### Paste, and breathe
@@ -185,3 +184,4 @@ Veylo reads link and message patterns only. It does not fetch or sandbox remote 
 ## License
 
 This project is private and not currently licensed for redistribution.
+
