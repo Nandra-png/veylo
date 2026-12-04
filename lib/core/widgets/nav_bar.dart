@@ -4,14 +4,19 @@ import 'package:get/get.dart';
 import '../../features/shell/shell_controller.dart';
 import '../design/design.dart';
 import 'pressable.dart';
-import 'gap.dart';
 
 class NavBar extends StatelessWidget {
   const NavBar({super.key});
 
+  static const _items = [
+    (icon: Icons.home_rounded, label: 'Beranda'),
+    (icon: Icons.center_focus_strong_rounded, label: 'Lens'),
+    (icon: Icons.health_and_safety_rounded, label: 'Bantuan'),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ShellController());
+    final controller = Get.find<ShellController>();
     return SafeArea(
       top: false,
       child: Padding(
@@ -21,38 +26,29 @@ class NavBar extends StatelessWidget {
           AppSpacing.screen,
           AppSpacing.sm,
         ),
-        child: Container(
-          height: AppSpacing.navHeight,
-          padding: const EdgeInsets.all(AppSpacing.xs),
-          decoration: BoxDecoration(
-            color: AppColors.white.withValues(alpha: 0.96),
-            borderRadius: AppRadius.pillAll,
-            border: Border.all(color: AppColors.clay),
-            boxShadow: AppElevation.floating,
-          ),
-          child: Row(
-            children: [
-              _NavItem(
-                label: 'Beranda',
-                icon: Icons.home_rounded,
-                active: controller.currentIndex == 0,
-                onTap: () => controller.goTo(0),
-              ),
-              _NavItem(
-                label: 'Lens',
-                icon: Icons.center_focus_strong_rounded,
-                active: controller.currentIndex == 1,
-                onTap: () => controller.goTo(1),
-              ),
-              _NavItem(
-                label: 'Bantuan',
-                icon: Icons.health_and_safety_rounded,
-                active: controller.currentIndex == 2,
-                onTap: () => controller.goTo(2),
-              ),
-            ],
-          ),
-        ),
+        child: Obx(() {
+          final active = controller.index.value;
+          return Container(
+            height: AppSpacing.navHeight,
+            padding: const EdgeInsets.all(AppSpacing.xs),
+            decoration: BoxDecoration(
+              color: AppColors.white.withValues(alpha: 0.96),
+              borderRadius: AppRadius.pillAll,
+              border: Border.all(color: AppColors.clay),
+              boxShadow: AppElevation.floating,
+            ),
+            child: Row(
+              children: [
+                for (var i = 0; i < _items.length; i++)
+                  _NavItem(
+                    icon: _items[i].icon,
+                    active: active == i,
+                    onTap: () => controller.setIndex(i),
+                  ),
+              ],
+            ),
+          );
+        }),
       ),
     );
   }
@@ -60,13 +56,11 @@ class NavBar extends StatelessWidget {
 
 class _NavItem extends StatelessWidget {
   const _NavItem({
-    required this.label,
     required this.icon,
     required this.active,
     required this.onTap,
   });
 
-  final String label;
   final IconData icon;
   final bool active;
   final VoidCallback onTap;
@@ -84,35 +78,13 @@ class _NavItem extends StatelessWidget {
             color: active ? AppColors.ink : AppColors.transparent,
             borderRadius: AppRadius.pillAll,
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                size: 20,
-                color: active ? AppColors.cream : AppColors.earth,
-              ),
-              if (active) ...[
-                const HGap(AppSpacing.xs),
-                Text(
-                  label,
-                  style: AppTypography.button.copyWith(
-                    color: AppColors.cream,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-            ],
+          child: Icon(
+            icon,
+            size: 22,
+            color: active ? AppColors.cream : AppColors.earth,
           ),
         ),
       ),
     );
   }
-}
-
-class NavBarSpacer extends StatelessWidget {
-  const NavBarSpacer({super.key});
-
-  @override
-  Widget build(BuildContext context) => const SizedBox(height: AppSpacing.navHeight);
 }

@@ -83,8 +83,12 @@ class OnboardingPage extends StatelessWidget {
               const VGap(AppSpacing.lg),
               Obx(
                 () => PrimaryButton(
-                  label: controller.isLast ? 'Mulai pakai Veylo' : 'Lanjut',
-                  icon: controller.isLast ? Icons.check_rounded : null,
+                  label: controller.page.value == OnboardingController.total - 1
+                      ? 'Mulai pakai Veylo'
+                      : 'Lanjut',
+                  icon: controller.page.value == OnboardingController.total - 1
+                      ? Icons.check_rounded
+                      : null,
                   onPressed: controller.next,
                 ),
               ),
