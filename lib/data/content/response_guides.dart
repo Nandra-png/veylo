@@ -12,7 +12,10 @@ class ResponseGuide {
     required this.title,
     required this.subtitle,
     required this.intro,
+    required this.immediate,
     required this.steps,
+    required this.avoid,
+    required this.reporting,
     required this.prepare,
     this.urgent = false,
   });
@@ -22,19 +25,59 @@ class ResponseGuide {
   final String title;
   final String subtitle;
   final String intro;
+  final String immediate;
   final List<GuideStep> steps;
+  final List<String> avoid;
+  final String reporting;
   final List<String> prepare;
   final bool urgent;
 }
 
 const responseGuides = <ResponseGuide>[
   ResponseGuide(
-    id: 'otp',
+    id: 'link',
     letter: 'A',
+    title: 'Saya menekan tautan mencurigakan',
+    subtitle: 'Belum yakin apa yang terjadi setelah klik?',
+    intro: 'Membuka halaman saja belum tentu berbahaya. Yang menentukan adalah apakah kamu mengisi data, mengunduh berkas, atau memberikan izin.',
+    immediate: 'Tutup halaman. Jangan unduh apa pun, jangan beri izin, dan jangan lanjutkan percakapan.',
+    urgent: true,
+    prepare: [
+      'Alamat halaman yang terbuka',
+      'Data apa saja yang sempat diisi',
+      'Waktu kejadian',
+    ],
+    steps: [
+      GuideStep(
+        'Cek kata sandi atau kode OTP',
+        'Kalau kamu memasukkan kata sandi atau kode, ganti dari perangkat yang aman lalu keluar dari sesi lain.',
+      ),
+      GuideStep(
+        'Cek berkas yang terpasang',
+        'Kalau ada yang diunduh atau dipasang, periksa daftar aplikasi dan izinnya. Minta bantuan teknisi tepercaya kalau ada yang asing.',
+      ),
+      GuideStep(
+        'Cek data pembayaran',
+        'Kalau kamu mengisi data kartu, hubungi bank lewat aplikasi resmi atau nomor di kartu.',
+      ),
+      GuideStep(
+        'Kalau tidak ada yang diisi',
+        'Tutup halaman dan konfirmasi pengirim lewat kanal lain, bukan lewat pesan yang sama.',
+      ),
+    ],
+    avoid: [
+      'Jangan membuka ulang tautan untuk "cek lagi".',
+      'Jangan balas pesan lanjutan atau pasang perangkat lunak yang disarankan pengirim.',
+    ],
+    reporting: 'Laporkan pesan ke platform. Kalau ada kata sandi, data pembayaran, atau uang yang terlibat, hubungi penyedia lewat kanal resmi yang sudah kamu verifikasi sendiri.',
+  ),
+  ResponseGuide(
+    id: 'otp',
+    letter: 'B',
     title: 'Saya membagikan OTP atau password',
-    subtitle: 'Ganti akses sebelum dipakai orang lain.',
-    intro:
-        'Kode dan password bekerja seperti kunci rumah. Kalau sudah keluar dari tanganmu, anggap kunci itu sudah disalin.',
+    subtitle: 'Amankan akses lebih dulu.',
+    intro: 'Kode dan password bekerja seperti kunci rumah. Kalau sudah keluar dari tanganmu, anggap kunci itu sudah disalin.',
+    immediate: 'Dari perangkat yang aman, hubungi penyedia akun dan ganti kata sandi yang terbuka sekarang.',
     urgent: true,
     prepare: [
       'Nomor HP yang terdaftar',
@@ -44,29 +87,34 @@ const responseGuides = <ResponseGuide>[
     steps: [
       GuideStep(
         'Ganti password sekarang',
-        'Buka aplikasi resmi, bukan tautan dari chat. Ganti password lalu pilih keluar dari semua perangkat.',
+        'Ganti kata sandi yang terbuka, lalu perbarui di tempat lain yang memakai kata sandi yang sama.',
       ),
       GuideStep(
-        'Aktifkan verifikasi dua langkah',
-        'Kalau tersedia, pakai aplikasi autentikator atau kode SMS. Jangan pakai kode yang dikirim lewat chat.',
+        'Keluarkan sesi lain',
+        'Keluar dari semua perangkat dan hapus perangkat atau aplikasi terhubung yang tidak kamu kenal.',
       ),
       GuideStep(
-        'Telepon bank lewat nomor di kartu',
-        'Minta transaksi terakhir diperiksa dan minta kartu atau akses digital diblokir sementara.',
+        'Perkuat proteksi akun',
+        'Aktifkan verifikasi dua langkah terkuat yang tersedia dan periksa data pemulihan akun.',
       ),
       GuideStep(
-        'Simpan bukti',
-        'Screenshot percakapan, nomor pengirim, dan jam kejadian. Bukti ini dipakai saat melapor.',
+        'Hubungi bank kalau terkait keuangan',
+        'Kalau kata sandi bank atau OTP pembayaran dibagikan, telepon bank lewat aplikasi resmi atau nomor di kartu.',
       ),
     ],
+    avoid: [
+      'Jangan pernah memberi kode kedua kepada siapa pun yang menelepon atau berpesan.',
+      'Jangan pakai tautan pemulihan akun yang dikirim kontak mencurigakan.',
+    ],
+    reporting: 'Gunakan proses resmi platform untuk akun yang terbobol. Hubungi bank atau layanan pembayaran langsung kalau akses keuangan mungkin terdampak.',
   ),
   ResponseGuide(
     id: 'money',
-    letter: 'B',
+    letter: 'C',
     title: 'Saya sudah transfer uang',
-    subtitle: 'Kejar jendela pemblokiran rekening.',
-    intro:
-        'Rekening penerima masih bisa ditahan kalau dilaporkan cepat. Kecepatan lebih penting daripada penjelasan panjang.',
+    subtitle: 'Hubungi penyedia pembayaran secepatnya.',
+    intro: 'Rekening penerima masih bisa ditahan kalau dilaporkan cepat. Kecepatan lebih penting daripada penjelasan panjang.',
+    immediate: 'Telepon bank atau penyedia pembayaran lewat aplikasi resmi, kartu, atau situs terverifikasi. Tanyakan apakah transfer bisa dihentikan atau dilaporkan.',
     urgent: true,
     prepare: [
       'Bukti transfer',
@@ -75,142 +123,127 @@ const responseGuides = <ResponseGuide>[
     ],
     steps: [
       GuideStep(
-        'Telepon bank sekarang',
-        'Gunakan nomor di belakang kartu atau aplikasi resmi. Katakan transfer dilakukan karena penipuan dan minta rekening tujuan ditahan.',
+        'Minta nomor kasus',
+        'Katakan transfer tersebut mungkin terkait penipuan lalu minta nomor kasus atau referensi.',
       ),
       GuideStep(
-        'Laporkan ke kanal resmi',
-        'Sampaikan ke Indonesia Anti-Scam Centre dan OJK lewat kanal resmi mereka. Sertakan bukti transfer.',
+        'Hubungi penyedia penerima',
+        'Kalau bank menyarankan, hubungi layanan pembayaran penerima juga.',
       ),
       GuideStep(
-        'Buat laporan polisi',
-        'Laporan resmi memudahkan bank memproses pemblokiran dan pengembalian dana.',
+        'Simpan semua bukti',
+        'Simpan ID transaksi, rincian penerima, kwitansi, dan riwayat pesan.',
       ),
       GuideStep(
-        'Jangan bayar biaya tambahan',
-        'Pihak yang meminta biaya untuk "mengembalikan uang" adalah bagian dari penipuan yang sama.',
+        'Lapor lewat kanal resmi',
+        'Cek dulu sumber pemerintah resmi untuk wilayahmu, lalu laporkan lewat kanal yang tertera di sana.',
       ),
     ],
-  ),
-  ResponseGuide(
-    id: 'link',
-    letter: 'C',
-    title: 'Saya menekan tautan mencurigakan',
-    subtitle: 'Putuskan akses sebelum mengisi apa pun.',
-    intro:
-        'Membuka halaman saja belum tentu berbahaya. Yang menentukan adalah apakah kamu mengisi data atau memasang berkas.',
-    prepare: [
-      'Alamat halaman yang terbuka',
-      'Data apa saja yang sempat diisi',
+    avoid: [
+      'Tidak ada yang bisa menjamin uang kembali. Waspadai pihak yang meminta biaya di depan.',
+      'Jangan mengirim uang lagi untuk "membuka" pengembalian atau verifikasi identitas.',
     ],
-    steps: [
-      GuideStep(
-        'Tutup halaman',
-        'Jangan isi formulir, jangan tekan tombol unduh, dan jangan izinkan notifikasi.',
-      ),
-      GuideStep(
-        'Putuskan koneksi sementara',
-        'Aktifkan mode pesawat kalau halaman meminta izin aneh atau terus memuat.',
-      ),
-      GuideStep(
-        'Bersihkan data situs',
-        'Di pengaturan browser, hapus cookie dan data situs untuk alamat tersebut.',
-      ),
-      GuideStep(
-        'Periksa akun yang mungkin terbuka',
-        'Kalau sempat mengisi password, langsung ganti dan keluarkan sesi lain.',
-      ),
-    ],
+    reporting: 'Hubungi bank segera memakai kontak yang kamu verifikasi sendiri. Cara pelaporan berbeda tiap wilayah, jadi cek kanal resmi sebelum memberi data pribadi.',
   ),
   ResponseGuide(
     id: 'apk',
     letter: 'D',
     title: 'Saya memasang APK dari chat',
-    subtitle: 'Cabut izin, lalu periksa aktivitas mencurigakan.',
-    intro:
-        'Aplikasi dari luar Play Store bisa membaca SMS, menutupi layar, dan mengirim data tanpa terlihat.',
+    subtitle: 'Periksa akses lalu amankan akun penting.',
+    intro: 'Aplikasi dari luar Play Store bisa membaca SMS, menutupi layar, dan mengirim data tanpa terlihat.',
+    immediate: 'Berhenti pakai aplikasi itu. Kalau kamu curiga perangkat sedang dikendalikan, putuskan jaringan sementara sambil mencari bantuan tepercaya.',
     urgent: true,
-    prepare: [
-      'Nama berkas APK',
-      'Daftar aplikasi terpasang',
-    ],
+    prepare: ['Nama berkas APK', 'Daftar aplikasi terpasang'],
     steps: [
       GuideStep(
-        'Aktifkan mode pesawat',
-        'Ini menghentikan pengiriman data sementara tanpa menghapus bukti.',
+        'Periksa izin aplikasi',
+        'Buka pengaturan Android dan periksa izin, akses Accessibility, serta akses admin perangkat.',
       ),
       GuideStep(
-        'Cabut izin aplikasi',
-        'Masuk ke pengaturan aplikasi, cabut izin SMS, aksesibilitas, dan admin perangkat.',
+        'Cabut akses dan hapus aplikasi',
+        'Cabut izin yang asing lalu uninstall aplikasinya kalau aman dilakukan.',
       ),
       GuideStep(
-        'Uninstall aplikasi',
-        'Kalau tombol hapus tidak berfungsi, hapus lewat pengaturan admin perangkat.',
+        'Amankan akun dari perangkat lain',
+        'Pakai perangkat tepercaya lain untuk mengamankan email, bank, dan akun yang dipakai di HP itu.',
       ),
       GuideStep(
-        'Ganti password dari perangkat lain',
-        'Pakai HP atau komputer yang tidak terinfeksi. Periksa juga transaksi bank.',
+        'Periksa perangkat',
+        'Jalankan pemeriksaan keamanan perangkat yang tepercaya. Cari bantuan ahli kalau aktivitas aneh masih berlanjut.',
       ),
     ],
+    avoid: [
+      'Jangan memasukkan kata sandi lagi di perangkat itu sampai kamu yakin aman.',
+      'Reset pabrik bukan selalu langkah pertama. Lakukan dengan bimbingan ahli kalau tanda kompromi masih ada.',
+    ],
+    reporting: 'Laporkan pengirim ke platform. Hubungi bank lewat kanal terverifikasi kalau aplikasi keuangan atau kata sandi mungkin terbuka.',
   ),
   ResponseGuide(
     id: 'personal',
     letter: 'E',
-    title: 'Data pribadi saya tersebar',
-    subtitle: 'Batasi pemakaian data itu untuk menipu.',
-    intro:
-        'NIK, nomor HP, dan alamat sering dipakai untuk mengaku sebagai pihak resmi. Yang bisa kamu lakukan adalah mempersempit celahnya.',
-    prepare: [
-      'Jenis data yang tersebar',
-      'Tangkapan layar unggahan',
-    ],
+    title: 'Saya membagikan data pribadi',
+    subtitle: 'Cek apa yang keluar lalu lindungi akun terkait.',
+    intro: 'NIK, nomor HP, dan alamat sering dipakai untuk mengaku sebagai pihak resmi. Yang bisa kamu lakukan adalah mempersempit celahnya.',
+    immediate: 'Tulis tepatnya data apa yang kamu kirim dan kapan. Jangan unggah ke publik atau kirim ke pihak yang menawarkan bantuan tak diminta.',
+    prepare: ['Jenis data yang tersebar', 'Tangkapan layar unggahan'],
     steps: [
       GuideStep(
-        'Catat apa yang bocor',
-        'Tulis data yang benar-benar terbuka, bukan dugaan. Ini menentukan langkah berikutnya.',
+        'Hubungi penerbit kartu atau bank',
+        'Kalau data kartu atau rekening ikut keluar, hubungi penerbit lewat aplikasi resmi atau nomor terverifikasi.',
       ),
       GuideStep(
-        'Minta penghapusan',
-        'Hubungi pengelola situs atau platform dan minta konten dihapus. Simpan bukti permintaan.',
+        'Amankan akun terkait',
+        'Kunci akun yang memakai email, nomor HP, atau kata sandi yang sama. Periksa juga pengaturan pemulihan.',
       ),
       GuideStep(
-        'Perkuat akun utama',
-        'Ganti password email dan aktifkan verifikasi dua langkah. Email adalah kunci pemulihan akun lain.',
+        'Waspadai pesan lanjutan',
+        'Pengirim bisa memakai data itu supaya pesannya terasa meyakinkan. Tutup dan verifikasi lewat kanal resmi.',
       ),
       GuideStep(
-        'Waspadai panggilan berikutnya',
-        'Kalau ada yang menyebut data itu, jangan langsung percaya. Tutup telepon dan hubungi balik nomor resmi.',
+        'Timbang langkah perlindungan identitas',
+        'Sesuaikan dengan jenis data dan aturan di wilayahmu.',
       ),
     ],
+    avoid: [
+      'Jangan kirim dokumen identitas atau data tambahan ke kontak yang sama.',
+      'Jangan percaya penawaran "pemulihan" atau "perbaikan identitas" yang datang sendiri.',
+    ],
+    reporting: 'Hubungi layanan keuangan atau identitas terkait lewat kanal resmi. Aturan perlindungan identitas beda tiap wilayah, jadi verifikasi dulu.',
   ),
   ResponseGuide(
-    id: 'identity',
+    id: 'evidence',
     letter: 'F',
-    title: 'Saya mengirim foto KTP atau selfie',
-    subtitle: 'Sayangi bukti, jangan sebar ulang.',
-    intro:
-        'Foto identitas dipakai untuk membuka pinjaman atau akun. Semakin cepat dilaporkan, semakin kecil ruang penyalahgunaannya.',
+    title: 'Lapor dan simpan bukti',
+    subtitle: 'Simpan catatan asli sebelum memblokir atau menghapus.',
+    intro: 'Bukti yang masih utuh membantu platform, bank, dan pihak berwenang memproses laporanmu. Simpan dulu, baru hapus atau blokir.',
+    immediate: 'Simpan pesan dan rincian asli sebelum memblokir pengirim atau menghapus percakapan.',
     prepare: [
-      'Screenshot permintaan pengirim',
-      'Waktu foto dikirim',
+      'Tangkapan layar percakapan',
+      'Waktu kejadian',
+      'Nomor kasus jika sudah ada',
     ],
     steps: [
       GuideStep(
-        'Hentikan pengiriman',
-        'Jangan menambah foto atau video verifikasi apa pun, termasuk yang diminta lewat video call.',
+        'Ambil tangkapan layar lengkap',
+        'Sertakan isi pesan, profil pengirim, tanggal, dan konteksnya.',
       ),
       GuideStep(
-        'Laporkan ke platform',
-        'Laporkan akun pengirim di aplikasi chat tempat kejadian.',
+        'Catat rincian penting',
+        'Tulis tautan, nomor telepon, email, rekening tujuan, dan ID transaksi.',
       ),
       GuideStep(
-        'Pantau pinjaman atas namamu',
-        'Cek riwayat kredit lewat kanal resmi OJK secara berkala.',
+        'Buat linimasa singkat',
+        'Catat urutan kejadian selagi ingatan masih segar.',
       ),
       GuideStep(
-        'Simpan semua bukti',
-        'Percakapan, nomor pengirim, dan tangkapan layar akan berguna saat membuat laporan.',
+        'Hubungi kanal resmi',
+        'Lapor ke platform, bank, atau penyedia terkait lalu simpan nomor kasusnya.',
       ),
     ],
+    avoid: [
+      'Jangan mengubah berkas asli atau menyebarkan data pribadi ke publik.',
+      'Jangan pakai nomor kontak atau tautan pelaporan yang diberikan pelaku.',
+    ],
+    reporting: 'Lapor ke platform dan otoritas resmi di wilayahmu. Verifikasi alamat dan nomor pelaporan lewat sumber pemerintah tepercaya.',
   ),
 ];
