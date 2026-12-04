@@ -81,11 +81,6 @@ WhatsApp · Telegram · Chrome · Files
 
 Response Center turns the scary part into a checklist: OTP exposure, money already sent, an APK already installed, impersonation, account takeover, and suspicious messages.
 
-<div align="center">
-  <img src="assets/mascot/mascot_wave.png" alt="Veylo mascot waving" width="150" />
-  <img src="assets/mascot/mascot_safe.png" alt="Veylo mascot celebrating a safe pause" width="150" />
-  <img src="assets/mascot/mascot_danger.png" alt="Veylo mascot telling the user to stop" width="150" />
-</div>
 
 ## Tech stack
 
