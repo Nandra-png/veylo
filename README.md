@@ -33,6 +33,7 @@ The MVP runs heuristic analysis and OCR on-device. It does not claim that a clea
 - Veylo Lens: on-device text recognition from a gallery image.
 - Evidence-based result screen with verdict, score context, detected signals, and response guide.
 - Shield: user-controlled clipboard check while Veylo is open. It is not a system-wide blocker.
+- Share intake: send a link or message from any app to Veylo through the Android share sheet and it opens in hold-and-inspect.
 - Local history stored on the device.
 - Mascot expressions mapped to the state: friendly, safe, suspicious, danger, and wave.
 
@@ -77,6 +78,10 @@ flutter build apk --debug
 - `flutter analyze`
 - `flutter test`
 - `flutter build apk --debug`
+
+## Branch model
+
+`main` holds releases and `dev` holds integration. Feature work happens on `feat/`, `fix/`, `test/`, `docs/`, `style/` and `chore/` branches merged into `dev` with `--no-ff`. See [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 
 ## Scope and limitations
 
