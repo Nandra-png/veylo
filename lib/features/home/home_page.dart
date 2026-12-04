@@ -90,6 +90,14 @@ class HomePage extends StatelessWidget {
           ),
           const VGap(AppSpacing.md),
           Obx(
+            () => _ProtectionLine(
+              active: controller.settings.linkProtection.value,
+              onTap: controller.openSettings,
+              onChanged: controller.setLinkProtection,
+            ),
+          ),
+          const VGap(AppSpacing.sm),
+          Obx(
             () => _ConsentLine(
               value: controller.settings.consentGiven.value,
               onChanged: controller.settings.setConsent,
@@ -139,6 +147,55 @@ class HomePage extends StatelessWidget {
               ],
             );
           }),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProtectionLine extends StatelessWidget {
+  const _ProtectionLine({
+    required this.active,
+    required this.onTap,
+    required this.onChanged,
+  });
+
+  final bool active;
+  final VoidCallback onTap;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.xs),
+      decoration: BoxDecoration(
+        color: AppColors.white.withValues(alpha: 0.7),
+        borderRadius: AppRadius.pillAll,
+        border: Border.all(color: AppColors.clay),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            active ? Icons.link_rounded : Icons.link_off_rounded,
+            size: 18,
+            color: active ? AppColors.safeInk : AppColors.earth,
+          ),
+          const HGap(AppSpacing.sm),
+          Expanded(
+            child: Pressable(
+              onTap: onTap,
+              scale: 0.99,
+              child: Text(
+                'Cek tautan',
+                style: AppTypography.bodyStrong.copyWith(fontSize: 14),
+              ),
+            ),
+          ),
+          Switch.adaptive(
+            value: active,
+            onChanged: onChanged,
+            activeColor: AppColors.orangeNormal,
+          ),
         ],
       ),
     );

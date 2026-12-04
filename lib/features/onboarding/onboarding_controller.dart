@@ -5,12 +5,15 @@ import '../../app/routes.dart';
 import '../../data/services/settings_service.dart';
 
 class OnboardingController extends GetxController {
+  final settings = Get.find<SettingsService>();
   final page = 0.obs;
   final pageController = PageController();
 
   static const total = 3;
 
   bool get isLast => page.value == total - 1;
+
+  bool get canStart => settings.consentGiven.value;
 
   void onPageChanged(int index) => page.value = index;
 
@@ -25,8 +28,17 @@ class OnboardingController extends GetxController {
     );
   }
 
+  Future<void> setLinkProtection(bool value) =>
+      settings.setLinkProtection(value);
+
+  Future<void> setClipboardWatch(bool value) =>
+      settings.setClipboardWatch(value);
+
+  Future<void> setConsent(bool value) => settings.setConsent(value);
+
   Future<void> finish() async {
-    await Get.find<SettingsService>().completeOnboarding();
+    if (!canStart) return;
+    await settings.completeOnboarding();
     Get.offAllNamed(Routes.home);
   }
 

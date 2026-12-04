@@ -58,6 +58,7 @@ class ShieldService extends GetxService with WidgetsBindingObserver {
   }
 
   Future<void> _tick() async {
+    if (!_settings.clipboardWatch.value) return;
     if (!_resumed || !watching.value) return;
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     final text = data?.text?.trim();

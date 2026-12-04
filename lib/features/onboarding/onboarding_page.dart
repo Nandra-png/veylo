@@ -3,8 +3,11 @@ import 'package:get/get.dart';
 
 import '../../core/design/design.dart';
 import '../../core/widgets/gap.dart';
+import '../../core/widgets/info_note.dart';
 import '../../core/widgets/mascot_view.dart';
 import '../../core/widgets/primary_button.dart';
+import '../../core/widgets/surface_card.dart';
+
 import 'onboarding_controller.dart';
 
 class OnboardingPage extends StatelessWidget {
@@ -36,25 +39,20 @@ class OnboardingPage extends StatelessWidget {
                 child: PageView(
                   controller: controller.pageController,
                   onPageChanged: controller.onPageChanged,
-                  children: const [
-                    _Slide(
+                  children: [
+                    const _Slide(
                       mood: MascotMood.main,
                       title: 'Berhenti sebentar sebelum kamu klik.',
                       body:
                           'Tautan dan berkas datang saat kamu sedang sibuk. Veylo memberi jeda kecil untuk memeriksa sebelum keputusan diambil.',
                     ),
-                    _Slide(
+                    const _Slide(
                       mood: MascotMood.suspicious,
                       title: 'Aku membaca pola, bukan menebak nasib.',
                       body:
                           'Domain samaran, tautan pendek, permintaan kode rahasia, dan berkas APK bisa dikenali dari bentuknya. Semua terjadi di HP kamu.',
                     ),
-                    _Slide(
-                      mood: MascotMood.danger,
-                      title: 'Kalau sudah terjadi, ada langkahnya.',
-                      body:
-                          'Response Center menyusun urutan tindakan untuk uang yang sudah transfer, OTP yang sudah dibagikan, dan APK yang sudah terpasang.',
-                    ),
+                    _PermissionSlide(controller: controller),
                   ],
                 ),
               ),
@@ -82,15 +80,17 @@ class OnboardingPage extends StatelessWidget {
               ),
               const VGap(AppSpacing.lg),
               Obx(
-                () => PrimaryButton(
-                  label: controller.page.value == OnboardingController.total - 1
-                      ? 'Mulai pakai Veylo'
-                      : 'Lanjut',
-                  icon: controller.page.value == OnboardingController.total - 1
-                      ? Icons.check_rounded
-                      : null,
-                  onPressed: controller.next,
-                ),
+                () {
+                  final isLast =
+                      controller.page.value == OnboardingController.total - 1;
+                  final canStart = controller.canStart;
+                  return PrimaryButton(
+                    label: isLast ? 'Mulai pakai Veylo' : 'Lanjut',
+                    icon: isLast ? Icons.check_rounded : null,
+                    onPressed:
+                        isLast && !canStart ? null : controller.next,
+                  );
+                },
               ),
               const VGap(AppSpacing.md),
               Text(
@@ -101,6 +101,124 @@ class OnboardingPage extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _PermissionSlide extends StatelessWidget {
+  const _PermissionSlide({required this.controller});
+
+  final OnboardingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Center(
+            child: MascotView(mood: MascotMood.wave, size: 170, animate: true),
+          ),
+          const VGap(AppSpacing.lg),
+          Text('Izin sebelum mulai.', style: AppTypography.h1),
+          const VGap(AppSpacing.sm),
+          Text(
+            'Aktifkan perlindungan yang kamu mau. Kamu bisa ubah ini kapan saja di Pengaturan.',
+            style: AppTypography.body,
+          ),
+          const VGap(AppSpacing.md),
+          Obx(
+            () => _PermissionTile(
+              icon: Icons.link_rounded,
+              title: 'Cek tautan yang dibuka',
+              body:
+                  'Saat kamu memilih Veylo sebagai pembuka link, Veylo akan memeriksa link sebelum browser dibuka.',
+              value: controller.settings.linkProtection.value,
+              onChanged: controller.setLinkProtection,
+            ),
+          ),
+          const VGap(AppSpacing.sm),
+          Obx(
+            () => _PermissionTile(
+              icon: Icons.content_paste_rounded,
+              title: 'Pantau tautan yang disalin',
+              body:
+                  'Veylo membaca tautan di clipboard saat aplikasi aktif. Tidak ada data yang dikirim ke server.',
+              value: controller.settings.clipboardWatch.value,
+              onChanged: controller.setClipboardWatch,
+            ),
+          ),
+          const VGap(AppSpacing.sm),
+          Obx(
+            () => _PermissionTile(
+              icon: Icons.verified_user_outlined,
+              title: 'Saya setuju pemeriksaan lokal',
+              body:
+                  'Veylo memproses tautan dan teks di perangkat ini. Hasil bisa salah, jadi tetap cek sebelum bertindak.',
+              value: controller.settings.consentGiven.value,
+              onChanged: controller.setConsent,
+            ),
+          ),
+          const VGap(AppSpacing.sm),
+          const InfoNote(
+            text:
+                'Untuk mencegat link dari WhatsApp/browser, pilih Veylo saat Android bertanya aplikasi pembuka link. Ini bisa dimatikan kapan saja.',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PermissionTile extends StatelessWidget {
+  const _PermissionTile({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SurfaceCard(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: AppColors.orangeLight,
+              borderRadius: BorderRadius.circular(AppRadius.sm),
+            ),
+            child: Icon(icon, size: 18, color: AppColors.orangeNormalHover),
+          ),
+          const HGap(AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppTypography.bodyStrong.copyWith(fontSize: 14)),
+                const VGap(AppSpacing.micro),
+                Text(body, style: AppTypography.meta.copyWith(height: 1.5)),
+              ],
+            ),
+          ),
+          Switch.adaptive(
+            value: value,
+            onChanged: onChanged,
+            activeColor: AppColors.orangeNormal,
+          ),
+        ],
       ),
     );
   }

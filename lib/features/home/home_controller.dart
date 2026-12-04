@@ -35,14 +35,20 @@ class HomeController extends GetxController {
     input.selection = TextSelection.collapsed(offset: text.length);
     onChanged(text);
     fromShare.value = true;
-    if (!settings.consentGiven.value) {
+    if (!settings.linkProtection.value) {
       Get.snackbar(
-        'Tautan diterima',
-        'Centang persetujuan dulu, lalu periksa tautan ini.',
+        'Perlindungan link mati',
+        'Nyalakan cek tautan di Pengaturan untuk memeriksa otomatis.',
       );
       return;
     }
-    Get.snackbar('Tautan diterima', 'Veylo memeriksa tautan yang kamu bagikan.');
+    if (!settings.consentGiven.value) {
+      Get.snackbar(
+        'Tautan diterima',
+        'Aktifkan persetujuan pemeriksaan lokal dulu di Pengaturan.',
+      );
+      return;
+    }
     Get.toNamed(Routes.hold, arguments: text);
   }
 
@@ -86,6 +92,16 @@ class HomeController extends GetxController {
 
   void openReport(ScanReport report) =>
       Get.toNamed(Routes.result, arguments: report);
+
+  Future<void> setLinkProtection(bool value) async {
+    await settings.setLinkProtection(value);
+    if (!value) shield.stop();
+  }
+
+Future<void> setClipboardWatch(bool value) async {
+    await settings.setClipboardWatch(value);
+    shield.toggle(value);
+  }
 
   void openShield() => Get.toNamed(Routes.shield);
 
