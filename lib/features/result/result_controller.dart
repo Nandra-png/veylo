@@ -7,6 +7,7 @@ import '../../data/content/guide_lookup.dart';
 import '../../data/models/scan_report.dart';
 import '../../data/services/history_service.dart';
 import '../../data/services/share_intake_service.dart';
+import '../shell/shell_page.dart';
 
 class ResultController extends GetxController {
   ResultController(this.report);
@@ -42,7 +43,10 @@ class ResultController extends GetxController {
     if (!isLink) return;
     final ok = await intake.openInBrowser(report.target);
     if (!ok) {
-      Get.snackbar('Gagal membuka', 'Tidak ada browser yang bisa menerima tautan ini.');
+      Get.snackbar(
+        'Gagal membuka',
+        'Tidak ada browser yang bisa menerima tautan ini.',
+      );
     }
   }
 
@@ -50,7 +54,12 @@ class ResultController extends GetxController {
     Get.toNamed(Routes.guide, arguments: guideById(guideId));
   }
 
-  void openResponse() => Get.toNamed(Routes.response);
+  void openResponse() {
+    Get.offAll(
+      () => const ShellPage(initialIndex: 2),
+      transition: Transition.fade,
+    );
+  }
 
   Future<void> removeFromHistory() async {
     await history.remove(report.id);

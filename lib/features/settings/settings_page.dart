@@ -11,6 +11,7 @@ import '../../core/widgets/surface_card.dart';
 import '../../data/services/settings_service.dart';
 import '../../data/services/share_intake_service.dart';
 import '../../data/services/shield_service.dart';
+import '../shell/shell_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -112,8 +113,7 @@ class SettingsPage extends StatelessWidget {
                     const Divider(),
                     const VGap(AppSpacing.md),
                     const InfoNote(
-                      text:
-                          'Riwayat disimpan di perangkat ini. Tidak ada tautan, gambar, atau isi pesan yang dikirim ke server.',
+                      text: 'Riwayat disimpan di perangkat ini. Tidak ada tautan, gambar, atau isi pesan yang dikirim ke server.',
                     ),
                   ],
                 ),
@@ -139,7 +139,10 @@ class SettingsPage extends StatelessWidget {
                     _SettingsRow(
                       label: 'Buka Response Center',
                       icon: Icons.health_and_safety_rounded,
-                      onTap: () => Get.toNamed(Routes.response),
+                      onTap: () => Get.offAll(
+                        () => const ShellPage(initialIndex: 2),
+                        transition: Transition.fade,
+                      ),
                     ),
                     const Divider(height: 1),
                     const _SettingsRow(
@@ -213,14 +216,18 @@ class _HandlerRowState extends State<_HandlerRow> {
             const HGap(AppSpacing.sm),
             Expanded(
               child: Text(
-                isActive ? 'Veylo menangani link' : 'Jadikan Veylo pemeriksa link',
+                isActive
+                    ? 'Veylo menangani link'
+                    : 'Jadikan Veylo pemeriksa link',
                 style: AppTypography.bodyStrong.copyWith(fontSize: 14),
               ),
             ),
             Text(
               isActive ? 'Aktif' : 'Atur',
               style: AppTypography.meta.copyWith(
-                color: isActive ? AppColors.safeInk : AppColors.orangeNormalHover,
+                color: isActive
+                    ? AppColors.safeInk
+                    : AppColors.orangeNormalHover,
               ),
             ),
           ],
@@ -249,7 +256,12 @@ class _ToggleRow extends StatelessWidget {
       children: [
         Icon(icon, size: 20, color: AppColors.charcoal),
         const HGap(AppSpacing.sm),
-        Expanded(child: Text(title, style: AppTypography.bodyStrong.copyWith(fontSize: 14))),
+        Expanded(
+          child: Text(
+            title,
+            style: AppTypography.bodyStrong.copyWith(fontSize: 14),
+          ),
+        ),
         Switch.adaptive(
           value: value,
           onChanged: onChanged,

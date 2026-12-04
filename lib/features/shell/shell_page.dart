@@ -48,16 +48,8 @@ class _ShellPageState extends State<ShellPage> {
                   duration: const Duration(milliseconds: 180),
                   switchInCurve: Curves.easeOutCubic,
                   switchOutCurve: Curves.easeIn,
-                  transitionBuilder: (child, animation) => FadeTransition(
-                    opacity: animation,
-                    child: SlideTransition(
-                      position: Tween<Offset>(
-                        begin: const Offset(0, 0.02),
-                        end: Offset.zero,
-                      ).animate(animation),
-                      child: child,
-                    ),
-                  ),
+                  transitionBuilder: (child, animation) =>
+                      FadeTransition(opacity: animation, child: child),
                   child: KeyedSubtree(
                     key: ValueKey(index),
                     child: switch (index) {
@@ -83,31 +75,33 @@ class _TexturePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final top = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          AppColors.orangeLight.withValues(alpha: 0.9),
-          AppColors.cream.withValues(alpha: 0),
-        ],
-      ).createShader(
-        Rect.fromCircle(
-          center: Offset(size.width * 0.92, size.height * 0.04),
-          radius: size.width * 0.75,
-        ),
-      );
+      ..shader =
+          RadialGradient(
+            colors: [
+              AppColors.orangeLight.withValues(alpha: 0.9),
+              AppColors.cream.withValues(alpha: 0),
+            ],
+          ).createShader(
+            Rect.fromCircle(
+              center: Offset(size.width * 0.92, size.height * 0.04),
+              radius: size.width * 0.75,
+            ),
+          );
     canvas.drawRect(Offset.zero & size, top);
 
     final bottom = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          AppColors.safeSurface.withValues(alpha: 0.8),
-          AppColors.cream.withValues(alpha: 0),
-        ],
-      ).createShader(
-        Rect.fromCircle(
-          center: Offset(size.width * 0.05, size.height * 0.86),
-          radius: size.width * 0.7,
-        ),
-      );
+      ..shader =
+          RadialGradient(
+            colors: [
+              AppColors.safeSurface.withValues(alpha: 0.8),
+              AppColors.cream.withValues(alpha: 0),
+            ],
+          ).createShader(
+            Rect.fromCircle(
+              center: Offset(size.width * 0.05, size.height * 0.86),
+              radius: size.width * 0.7,
+            ),
+          );
     canvas.drawRect(Offset.zero & size, bottom);
   }
 

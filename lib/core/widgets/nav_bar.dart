@@ -70,9 +70,7 @@ class _NavItem extends StatelessWidget {
     return Expanded(
       child: Pressable(
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: AppMotion.base,
-          curve: AppMotion.enter,
+        child: Container(
           height: double.infinity,
           decoration: BoxDecoration(
             color: active ? AppColors.ink : AppColors.transparent,

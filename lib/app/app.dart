@@ -17,7 +17,7 @@ class VeyloApp extends StatelessWidget {
       theme: AppTheme.light,
       initialRoute: initialRoute,
       getPages: AppPages.pages,
-      defaultTransition: Transition.cupertino,
+      defaultTransition: Transition.fade,
       transitionDuration: AppMotion.base,
     );
   }

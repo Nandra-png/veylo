@@ -8,6 +8,7 @@ import '../../data/services/history_service.dart';
 import '../../data/services/settings_service.dart';
 import '../../data/services/share_intake_service.dart';
 import '../../data/services/shield_service.dart';
+import '../shell/shell_controller.dart';
 
 class HomeController extends GetxController {
   final history = Get.find<HistoryService>();
@@ -98,16 +99,16 @@ class HomeController extends GetxController {
     if (!value) shield.stop();
   }
 
-Future<void> setClipboardWatch(bool value) async {
+  Future<void> setClipboardWatch(bool value) async {
     await settings.setClipboardWatch(value);
     shield.toggle(value);
   }
 
   void openShield() => Get.toNamed(Routes.shield);
 
-  void openLens() => Get.toNamed(Routes.lens);
+  void openLens() => Get.find<ShellController>().setIndex(1);
 
-  void openResponse() => Get.toNamed(Routes.response);
+  void openResponse() => Get.find<ShellController>().setIndex(2);
 
   void openHistory() => Get.toNamed(Routes.history);
 
