@@ -9,12 +9,36 @@ import '../../core/widgets/mascot_view.dart';
 import '../../core/widgets/pressable.dart';
 import 'hold_controller.dart';
 
-class HoldPage extends StatelessWidget {
+class HoldPage extends StatefulWidget {
   const HoldPage({super.key});
 
   @override
+  State<HoldPage> createState() => _HoldPageState();
+}
+
+class _HoldPageState extends State<HoldPage> {
+  late final HoldController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    if (Get.isRegistered<HoldController>()) {
+      Get.delete<HoldController>(force: true);
+    }
+    controller = Get.put(HoldController(Get.arguments as String));
+  }
+
+  @override
+  void dispose() {
+    if (Get.isRegistered<HoldController>() &&
+        identical(Get.find<HoldController>(), controller)) {
+      Get.delete<HoldController>(force: true);
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final controller = Get.put(HoldController(Get.arguments as String));
     return Scaffold(
       backgroundColor: AppColors.cream,
       body: SafeArea(
@@ -51,18 +75,18 @@ class HoldPage extends StatelessWidget {
                   controller.target,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.meta.copyWith(
-                    color: AppColors.charcoal,
-                  ),
+                  style: AppTypography.meta.copyWith(color: AppColors.charcoal),
                 ),
               ),
               const VGap(AppSpacing.xl),
               Obx(
                 () => Column(
                   children: [
-                    for (var index = 0;
-                        index < HoldController.steps.length;
-                        index++) ...[
+                    for (
+                      var index = 0;
+                      index < HoldController.steps.length;
+                      index++
+                    ) ...[
                       _StepRow(
                         label: HoldController.steps[index],
                         done: controller.stage.value > index,
@@ -119,8 +143,8 @@ class _StepRow extends StatelessWidget {
             color: done
                 ? AppColors.safeSurface
                 : active
-                    ? AppColors.orangeLight
-                    : AppColors.oatmeal,
+                ? AppColors.orangeLight
+                : AppColors.oatmeal,
             shape: BoxShape.circle,
             border: Border.all(
               color: done
@@ -129,16 +153,20 @@ class _StepRow extends StatelessWidget {
             ),
           ),
           child: done
-              ? const Icon(Icons.check_rounded, size: 13, color: AppColors.safeInk)
+              ? const Icon(
+                  Icons.check_rounded,
+                  size: 13,
+                  color: AppColors.safeInk,
+                )
               : active
-                  ? const Padding(
-                      padding: EdgeInsets.all(5),
-                      child: CircularProgressIndicator(
-                        strokeWidth: 1.8,
-                        color: AppColors.orangeNormal,
-                      ),
-                    )
-                  : null,
+              ? const Padding(
+                  padding: EdgeInsets.all(5),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 1.8,
+                    color: AppColors.orangeNormal,
+                  ),
+                )
+              : null,
         ),
         const HGap(AppSpacing.sm),
         Text(
@@ -193,8 +221,9 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppColors.orangeNormal
-                              .withValues(alpha: (1 - progress) * 0.35),
+                          color: AppColors.orangeNormal.withValues(
+                            alpha: (1 - progress) * 0.35,
+                          ),
                         ),
                       ),
                     );

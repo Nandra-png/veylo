@@ -9,6 +9,9 @@ import '../../core/widgets/pressable.dart';
 import '../../core/widgets/section_header.dart';
 import '../../core/widgets/surface_card.dart';
 import '../../data/services/settings_service.dart';
+import '../../data/services/share_intake_service.dart';
+import '../../data/services/shield_service.dart';
+import '../shell/shell_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -50,6 +53,36 @@ class SettingsPage extends StatelessWidget {
               const VGap(AppSpacing.lg),
               Text('Pengaturan', style: AppTypography.h1),
               const VGap(AppSpacing.lg),
+              const SectionHeader(title: 'Perlindungan', eyebrow: 'Kontrolmu'),
+              const VGap(AppSpacing.sm),
+              Obx(
+                () => SurfaceCard(
+                  child: Column(
+                    children: [
+                      _ToggleRow(
+                        icon: Icons.link_rounded,
+                        title: 'Cek tautan sebelum dibuka',
+                        value: settings.linkProtection.value,
+                        onChanged: (value) async {
+                          await settings.setLinkProtection(value);
+                        },
+                      ),
+                      const Divider(),
+                      _ToggleRow(
+                        icon: Icons.content_paste_rounded,
+                        title: 'Pantau tautan yang disalin',
+                        value: settings.clipboardWatch.value,
+                        onChanged: (value) async {
+                          await settings.setClipboardWatch(value);
+                          final shield = Get.find<ShieldService>();
+                          value ? shield.start() : shield.stop();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const VGap(AppSpacing.xl),
               const SectionHeader(title: 'Privasi', eyebrow: 'Di perangkatmu'),
               const VGap(AppSpacing.sm),
               SurfaceCard(
@@ -80,8 +113,7 @@ class SettingsPage extends StatelessWidget {
                     const Divider(),
                     const VGap(AppSpacing.md),
                     const InfoNote(
-                      text:
-                          'Riwayat disimpan di perangkat ini. Tidak ada tautan, gambar, atau isi pesan yang dikirim ke server.',
+                      text: 'Riwayat disimpan di perangkat ini. Tidak ada tautan, gambar, atau isi pesan yang dikirim ke server.',
                     ),
                   ],
                 ),
@@ -93,6 +125,8 @@ class SettingsPage extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 child: Column(
                   children: [
+                    _HandlerRow(),
+                    const Divider(height: 1),
                     _SettingsRow(
                       label: 'Ulangi perkenalan',
                       icon: Icons.replay_rounded,
@@ -105,7 +139,10 @@ class SettingsPage extends StatelessWidget {
                     _SettingsRow(
                       label: 'Buka Response Center',
                       icon: Icons.health_and_safety_rounded,
-                      onTap: () => Get.toNamed(Routes.response),
+                      onTap: () => Get.offAll(
+                        () => const ShellPage(initialIndex: 2),
+                        transition: Transition.fade,
+                      ),
                     ),
                     const Divider(height: 1),
                     const _SettingsRow(
@@ -132,6 +169,105 @@ class SettingsPage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _HandlerRow extends StatefulWidget {
+  @override
+  State<_HandlerRow> createState() => _HandlerRowState();
+}
+
+class _HandlerRowState extends State<_HandlerRow> {
+  bool? active;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final value = await Get.find<ShareIntakeService>().isLinkHandler();
+    if (mounted) setState(() => active = value);
+  }
+
+  Future<void> _request() async {
+    await Get.find<ShareIntakeService>().requestHandlerRole();
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isActive = active == true;
+    return Pressable(
+      onTap: _request,
+      scale: 0.99,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          children: [
+            Icon(
+              isActive ? Icons.verified_rounded : Icons.link_rounded,
+              size: 20,
+              color: isActive ? AppColors.safeInk : AppColors.charcoal,
+            ),
+            const HGap(AppSpacing.sm),
+            Expanded(
+              child: Text(
+                isActive
+                    ? 'Veylo menangani link'
+                    : 'Jadikan Veylo pemeriksa link',
+                style: AppTypography.bodyStrong.copyWith(fontSize: 14),
+              ),
+            ),
+            Text(
+              isActive ? 'Aktif' : 'Atur',
+              style: AppTypography.meta.copyWith(
+                color: isActive
+                    ? AppColors.safeInk
+                    : AppColors.orangeNormalHover,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ToggleRow extends StatelessWidget {
+  const _ToggleRow({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String title;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, size: 20, color: AppColors.charcoal),
+        const HGap(AppSpacing.sm),
+        Expanded(
+          child: Text(
+            title,
+            style: AppTypography.bodyStrong.copyWith(fontSize: 14),
+          ),
+        ),
+        Switch.adaptive(
+          value: value,
+          onChanged: onChanged,
+          activeColor: AppColors.orangeNormal,
+        ),
+      ],
     );
   }
 }

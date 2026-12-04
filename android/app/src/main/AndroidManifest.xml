@@ -24,6 +24,18 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+            <intent-filter android:label="Veylo link checkpoint">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
@@ -41,5 +53,33 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="http"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <package android:name="com.android.chrome"/>
+        <package android:name="com.chrome.beta"/>
+        <package android:name="com.chrome.dev"/>
+        <package android:name="com.brave.browser"/>
+        <package android:name="org.mozilla.firefox"/>
+        <package android:name="org.mozilla.firefox_beta"/>
+        <package android:name="com.microsoft.emmx"/>
+        <package android:name="com.opera.browser"/>
+        <package android:name="com.opera.mini.native"/>
+        <package android:name="com.sec.android.app.sbrowser"/>
+        <package android:name="com.vivaldi.browser"/>
+        <package android:name="com.duckduckgo.mobile.android"/>
+        <package android:name="com.ecosia.android"/>
+        <package android:name="com.qwant.liberty"/>
+        <package android:name="com.android.browser"/>
+        <package android:name="com.mi.globalbrowser"/>
+        <package android:name="com.heytap.browser"/>
+        <package android:name="com.UCMobile.intl"/>
     </queries>
 </manifest>

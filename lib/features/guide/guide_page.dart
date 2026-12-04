@@ -69,6 +69,39 @@ class GuidePage extends StatelessWidget {
               Text(guide.title, style: AppTypography.h1),
               const VGap(AppSpacing.sm),
               Text(guide.intro, style: AppTypography.body),
+              const VGap(AppSpacing.md),
+              SurfaceCard(
+                color: guide.urgent
+                    ? AppColors.dangerSurface
+                    : AppColors.warningSurface,
+                borderColor: guide.urgent
+                    ? AppColors.dangerSurface
+                    : AppColors.warningSurface,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      guide.urgent
+                          ? Icons.priority_high_rounded
+                          : Icons.pause_circle_outline_rounded,
+                      color: guide.urgent
+                          ? AppColors.dangerInk
+                          : AppColors.warningInk,
+                    ),
+                    const HGap(AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        guide.immediate,
+                        style: AppTypography.bodyStrong.copyWith(
+                          color: guide.urgent
+                              ? AppColors.dangerInk
+                              : AppColors.warningInk,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const VGap(AppSpacing.xl),
               SectionHeader(
                 title: 'Siapkan ini',
@@ -113,7 +146,10 @@ class GuidePage extends StatelessWidget {
                 ),
               ),
               const VGap(AppSpacing.xl),
-              SectionHeader(title: 'Urutan langkah', eyebrow: 'Ikuti dari atas'),
+              SectionHeader(
+                title: 'Urutan langkah',
+                eyebrow: 'Ikuti dari atas',
+              ),
               const VGap(AppSpacing.md),
               for (var index = 0; index < guide.steps.length; index++)
                 StepTile(
@@ -122,6 +158,66 @@ class GuidePage extends StatelessWidget {
                   body: guide.steps[index].body,
                   last: index == guide.steps.length - 1,
                 ),
+              const VGap(AppSpacing.xl),
+              SectionHeader(
+                title: 'Jangan lakukan ini',
+                eyebrow: 'Supaya tidak makin parah',
+              ),
+              const VGap(AppSpacing.sm),
+              SurfaceCard(
+                color: AppColors.dangerSurface,
+                borderColor: AppColors.dangerSurface,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var index = 0; index < guide.avoid.length; index++)
+                      Padding(
+                        padding: EdgeInsets.only(
+                          bottom: index == guide.avoid.length - 1
+                              ? 0
+                              : AppSpacing.xs,
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.block_rounded,
+                              size: 16,
+                              color: AppColors.dangerInk,
+                            ),
+                            const HGap(AppSpacing.xs),
+                            Expanded(
+                              child: Text(
+                                guide.avoid[index],
+                                style: AppTypography.meta.copyWith(
+                                  color: AppColors.dangerInk,
+                                  height: 1.5,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const VGap(AppSpacing.xl),
+              SectionHeader(
+                title: 'Lapor dan simpan bukti',
+                eyebrow: 'Kanal resmi',
+              ),
+              const VGap(AppSpacing.sm),
+              SurfaceCard(
+                color: AppColors.infoSurface,
+                borderColor: AppColors.infoSurface,
+                child: Text(
+                  guide.reporting,
+                  style: AppTypography.body.copyWith(
+                    color: AppColors.infoInk,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
               const VGap(AppSpacing.md),
               SurfaceCard(
                 color: AppColors.infoSurface,
@@ -131,7 +227,9 @@ class GuidePage extends StatelessWidget {
                   children: [
                     Text(
                       'Bantuan langsung',
-                      style: AppTypography.h4.copyWith(color: AppColors.infoInk),
+                      style: AppTypography.h4.copyWith(
+                        color: AppColors.infoInk,
+                      ),
                     ),
                     const VGap(AppSpacing.xs),
                     Text(
@@ -145,10 +243,7 @@ class GuidePage extends StatelessWidget {
                 ),
               ),
               const VGap(AppSpacing.xl),
-              PrimaryButton(
-                label: 'Kembali ke Bantuan',
-                onPressed: Get.back,
-              ),
+              PrimaryButton(label: 'Kembali ke Bantuan', onPressed: Get.back),
             ],
           ),
         ),
