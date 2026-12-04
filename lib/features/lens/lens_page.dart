@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../core/design/design.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/gap.dart';
+import '../../core/widgets/mascot_view.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/primary_button.dart';
 import '../../core/widgets/surface_card.dart';
@@ -35,7 +36,7 @@ class LensPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(child: Text('Lens', style: AppTypography.h1)),
-              Icon(Icons.text_fields_rounded, size: 28, color: AppColors.earth),
+              const MascotView(mood: MascotMood.main, size: 48),
             ],
           ),
           const VGap(AppSpacing.xs),
